@@ -1,0 +1,217 @@
+ <!DOCTYPE html>
+ <html lang="zh-CN">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>doubao-daily-stock — A股热点复盘看板</title>
+ <link rel="stylesheet" href="styles.css">
+ </head>
+ <body>
+ 
+ <!-- 顶部导航栏 -->
+ <header class="navbar">
+     <div class="nav-inner">
+         <div class="nav-brand">
+             <span class="brand-icon">📊</span>
+             <span class="brand-title">doubao-daily-stock</span>
+             <span class="brand-badge">v1.0</span>
+         </div>
+         <div class="nav-info">
+             <span id="lastUpdate" class="nav-timestamp">加载中...</span>
+         </div>
+     </div>
+ </header>
+ 
+ <div class="app-layout">
+     <!-- 侧边栏 - 报告列表 -->
+     <aside class="sidebar">
+         <div class="sidebar-header">
+             <h3>报告列表</h3>
+             <div class="sidebar-filter">
+                 <button class="filter-btn active" data-filter="all">全部</button>
+                 <button class="filter-btn" data-filter="premarket">早盘</button>
+                 <button class="filter-btn" data-filter="closing">收盘</button>
+             </div>
+         </div>
+         <div id="reportList" class="report-list">
+             <div class="loading-spinner">加载报告列表...</div>
+         </div>
+     </aside>
+ 
+     <!-- 主内容区 -->
+     <main class="main-content">
+         <!-- 报告选择提示 -->
+         <div id="welcomeScreen" class="welcome-screen">
+             <div class="welcome-card">
+                 <div class="welcome-icon">📈</div>
+                 <h2>doubao 每日市场复盘</h2>
+                 <p>请从左侧报告列表选择一个日期，查看当日早盘或收盘复盘数据。</p>
+                 <p class="welcome-hint">数据采集完成后，报告将自动出现在左侧列表中。</p>
+             </div>
+         </div>
+ 
+         <!-- 报告内容 (初始隐藏) -->
+         <div id="reportContent" class="report-content" style="display:none;">
+             <!-- 报告头部 -->
+             <div class="report-header">
+                 <div class="report-meta">
+                     <span id="reportDate" class="report-date"></span>
+                     <span id="reportTypeBadge" class="report-type-badge"></span>
+                     <span id="reportTimestamp" class="report-timestamp"></span>
+                 </div>
+                 <div id="reportActions" class="report-actions">
+                     <button id="exportBtn" class="btn btn-outline" onclick="exportCurrentReport()">📋 导出</button>
+                 </div>
+             </div>
+ 
+             <!-- 一句话结论 -->
+             <div id="oneLiner" class="card card-one-liner">
+                 <div class="card-header">
+                     <span class="card-icon">📌</span>
+                     <h3>一句话结论</h3>
+                 </div>
+                 <div class="card-body">
+                     <p id="oneLinerText" class="one-liner-text">—</p>
+                 </div>
+             </div>
+ 
+             <!-- 仪表盘网格 -->
+             <div class="dashboard-grid">
+                 <!-- 市场温度 -->
+                 <div id="marketTempCard" class="card">
+                     <div class="card-header">
+                         <span class="card-icon">🌡️</span>
+                         <h3>市场温度</h3>
+                     </div>
+                     <div id="marketTempBody" class="card-body">
+                         <div class="temp-value">—</div>
+                     </div>
+                 </div>
+ 
+                 <!-- 成交额 -->
+                 <div id="turnoverCard" class="card">
+                     <div class="card-header">
+                         <span class="card-icon">💰</span>
+                         <h3>成交额</h3>
+                     </div>
+                     <div id="turnoverBody" class="card-body">
+                         <div class="stat-value">—</div>
+                     </div>
+                 </div>
+ 
+                 <!-- 涨跌家数 -->
+                 <div id="upDownCard" class="card">
+                     <div class="card-header">
+                         <span class="card-icon">📊</span>
+                         <h3>涨跌家数</h3>
+                     </div>
+                     <div id="upDownBody" class="card-body">
+                         <div class="stat-value">—</div>
+                     </div>
+                 </div>
+ 
+                 <!-- 涨停跌停 -->
+                 <div id="limitCard" class="card">
+                     <div class="card-header">
+                         <span class="card-icon">🚀</span>
+                         <h3>涨停/跌停</h3>
+                     </div>
+                     <div id="limitBody" class="card-body">
+                         <div class="stat-value">—</div>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- 指数行情 -->
+             <div id="indexSection" class="card">
+                 <div class="card-header">
+                     <span class="card-icon">📈</span>
+                     <h3>指数行情</h3>
+                 </div>
+                 <div id="indexBody" class="card-body">
+                     <div id="indexTable"></div>
+                 </div>
+             </div>
+ 
+             <!-- 核心热点 Top5 -->
+             <div id="hotspotsSection" class="card">
+                 <div class="card-header">
+                     <span class="card-icon">🔥</span>
+                     <h3>核心热点</h3>
+                     <span class="badge badge-hot">Top5</span>
+                 </div>
+                 <div id="hotspotsBody" class="card-body">
+                     <div id="hotspotsList"></div>
+                 </div>
+             </div>
+ 
+             <!-- 行业板块排行 -->
+             <div id="industrySection" class="card">
+                 <div class="card-header">
+                     <span class="card-icon">🏭</span>
+                     <h3>行业板块排行</h3>
+                 </div>
+                 <div class="card-body">
+                     <div id="industryTable"></div>
+                 </div>
+             </div>
+ 
+             <!-- 涨停跌停分析 -->
+             <div id="limitAnalysisSection" class="card">
+                 <div class="card-header">
+                     <span class="card-icon">🚀</span>
+                     <h3>涨停/跌停分析</h3>
+                 </div>
+                 <div id="limitAnalysisBody" class="card-body">
+                     <div class="limit-grid">
+                         <div class="limit-column">
+                             <h4 class="limit-up-title">涨停</h4>
+                             <div id="limitUpList"></div>
+                         </div>
+                         <div class="limit-column">
+                             <h4 class="limit-down-title">跌停</h4>
+                             <div id="limitDownList"></div>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- 明日观察 -->
+             <div id="watchSection" class="card">
+                 <div class="card-header">
+                     <span class="card-icon">👁️</span>
+                     <h3>明日观察清单</h3>
+                 </div>
+                 <div id="watchBody" class="card-body">
+                     <ol id="watchList"></ol>
+                 </div>
+             </div>
+ 
+             <!-- 持仓决策辅助 -->
+             <div id="positionSection" class="card">
+                 <div class="card-header">
+                     <span class="card-icon">📋</span>
+                     <h3>持仓决策检查</h3>
+                 </div>
+                 <div id="positionBody" class="card-body">
+                     <div id="positionContent"></div>
+                 </div>
+             </div>
+ 
+             <!-- 来源链接 -->
+             <div id="sourcesSection" class="card">
+                 <div class="card-header">
+                     <span class="card-icon">🔗</span>
+                     <h3>来源链接</h3>
+                 </div>
+                 <div id="sourcesBody" class="card-body">
+                     <div id="sourcesList"></div>
+                 </div>
+             </div>
+         </div>
+     </main>
+ </div>
+ 
+ <script src="app.js"></script>
+ </body>
+ </html>

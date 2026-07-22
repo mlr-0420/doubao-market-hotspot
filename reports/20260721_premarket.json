@@ -1,0 +1,122 @@
+{
+  "date": "2026-07-21",
+  "timestamp": "2026-07-21 21:00:20",
+  "type": "premarket",
+  "data": {
+    "collect_type": "premarket",
+    "collect_time": "2026-07-21 21:00:07",
+    "timing_info": {
+      "is_trading_day": true,
+      "reason": "交易日 (2026-07-21)"
+    },
+    "indices": {
+      "上证指数": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "深证成指": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "创业板指": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "科创50": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "北证50": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      }
+    },
+    "industry": [
+      {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      {
+        "Empty": "Index:",
+        "DataFrame": "[]"
+      }
+    ],
+    "summary": {
+      "行业上涨数": 0,
+      "行业下跌数": 0,
+      "行业平均涨跌幅": 0
+    },
+    "limit_up": {
+      "涨停": [],
+      "跌停": []
+    },
+    "moneyflow": {
+      "上证指数": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "深证成指": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "创业板指": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "科创50": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      },
+      "北证50": {
+        "Empty": "Columns:",
+        "DataFrame": "[]"
+      }
+    },
+    "kline_trend": {
+      "上证指数": [
+        {
+          "Empty": "Empty",
+          "DataFrame": "DataFrame"
+        },
+        {
+          "Empty": "Columns:",
+          "DataFrame": "[]"
+        },
+        {
+          "Empty": "Index:",
+          "DataFrame": "[]"
+        }
+      ],
+      "深证成指": [
+        {
+          "Empty": "Empty",
+          "DataFrame": "DataFrame"
+        },
+        {
+          "Empty": "Columns:",
+          "DataFrame": "[]"
+        },
+        {
+          "Empty": "Index:",
+          "DataFrame": "[]"
+        }
+      ],
+      "创业板指": [
+        {
+          "Empty": "Empty",
+          "DataFrame": "DataFrame"
+        },
+        {
+          "Empty": "Columns:",
+          "DataFrame": "[]"
+        },
+        {
+          "Empty": "Index:",
+          "DataFrame": "[]"
+        }
+      ]
+    },
+    "top_gainers": [],
+    "top_losers": []
+  }
+}
